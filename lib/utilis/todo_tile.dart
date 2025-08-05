@@ -16,7 +16,6 @@ class TodoTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(left: 12, top: 12, right: 12, bottom: 0),
-
       child: Container(
         padding: EdgeInsets.all(12),
         margin: EdgeInsets.symmetric(vertical: 8),
@@ -26,11 +25,21 @@ class TodoTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Checkbox(value: isTaskCompleted, onChanged: onChanged),
-            Text(taskText, style: TextStyle(
-              decoration: isTaskCompleted ? TextDecoration.lineThrough : TextDecoration.none,
-              decorationColor:Colors.white
+            Checkbox(
+              value: isTaskCompleted,
+              onChanged: onChanged,
+              activeColor: Color.fromRGBO(53, 53, 53, 1),
+              checkColor: Color.fromRGBO(255, 255, 255, 1),
             ),
+            Text(
+              taskText,
+              style: TextStyle(
+                color: Color.fromRGBO(255, 255, 255, 1),
+                decoration: isTaskCompleted
+                    ? TextDecoration.lineThrough
+                    : TextDecoration.none,
+                decorationColor: Colors.black,
+              ),
             ),
           ],
         ),

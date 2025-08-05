@@ -1,3 +1,4 @@
+import "package:auth_app/utilis/mylist_task.dart";
 import "package:auth_app/utilis/todo_tile.dart";
 import "package:flutter/material.dart";
 import "package:auth_app/utilis/task_dialog.dart";
@@ -10,11 +11,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List taskList = [
-    ["Write some code", true],
-    ["Touch grass", false],
-    ["Watch Game of Thrones series", true],
-  ];
+  List taskList = myList;
+
+  // final TextEditingController taskText = TextEditingController();
 
   void checkTaskCompleted(bool? value, int index) {
     setState(() {
@@ -22,15 +21,13 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  void addNewTask(){
-
+  void addNewTask() {
     showDialog(
-      context:context,
-      builder:(context){
+      context: context,
+      builder: (context) {
         return TodoDialogBox();
-      }
+      },
     );
-
   }
 
   @override
@@ -50,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: addNewTask,
-        child:Icon(Icons.add),
+        child: Icon(Icons.add),
       ),
     );
   }
